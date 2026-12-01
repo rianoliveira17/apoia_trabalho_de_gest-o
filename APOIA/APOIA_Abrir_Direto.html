@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>APOIA — Sua mesa vai com você</title>
+  <style>
+    :root {
+      --bg: #0c1624;
+      --panel: #172739;
+      --panel2: #1e3346;
+      --text: #f5f8fc;
+      --muted: #b1c2d2;
+      --accent: #2fd6be;
+      --amber: #ffb55c;
+      --line: #2d4254
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      font-size: 15px
+    }
+
+    button,
+    input,
+    a {
+      font: inherit
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent
+    }
+
+    button {
+      cursor: pointer;
+      color: inherit
+    }
+
+    button:disabled,
+    input:disabled {
+      opacity: .42;
+      cursor: not-allowed
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    canvas:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 3px
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .top {
+      max-width: 1440px;
+      margin: auto;
+      padding: 20px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .logo {
+      font-size: 24px;
+      letter-spacing: 2px;
+      font-weight: 850;
+      display: flex;
+      align-items: center;
+      gap: 7px
+    }
+
+    .mark {
+      width: 31px;
+      height: 31px;
+      background: var(--accent);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      font-size: 22px;
+      letter-spacing: 0
+    }
+
+    .dot {
+      color: var(--accent)
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    nav a:hover {
+      color: var(--accent)
+    }
+
+    .cart-btn,
+    .outline,
+    .icon-btn {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #132334;
+      padding: 9px 14px
+    }
+
+    .cart-btn span {
+      background: var(--accent);
+      color: var(--bg);
+      border-radius: 20px;
+      padding: 2px 7px;
+      font-weight: 700;
+      margin-left: 5px
+    }
+
+    main {
+      max-width: 1440px;
+      margin: auto;
+      padding: 0 6%
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 48px;
+      align-items: end;
+      padding: 64px 0 48px
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: 750;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .eyebrow i,
+    .live i {
+      background: var(--accent);
+      width: 7px;
+      height: 7px;
+      display: inline-block;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #2fd6be88
+    }
+
+    h1 {
+      font-size: clamp(42px, 5.6vw, 78px);
+      letter-spacing: -.055em;
+      line-height: 1.02;
+      margin: 20px 0;
+      font-weight: 800
+    }
+
+    h1 em {
+      color: var(--accent);
+      font-style: normal
+    }
+
+    .hero p,
+    .features p,
+    .closing p {
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 590px;
+      font-size: 16px
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      margin-top: 27px
+    }
+
+    .primary {
+      background: var(--accent);
+      color: #092521;
+      font-weight: 750;
+      border: 0;
+      border-radius: 9px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px 20px;
+      gap: 12px;
+      transition: background .2s
+    }
+
+    .primary:hover {
+      background: #72f0de
+    }
+
+    .price small,
+    .buy-line small {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: var(--muted)
+    }
+
+    .price strong,
+    .buy-line strong {
+      color: var(--amber);
+      font-size: 24px;
+      white-space: nowrap
+    }
+
+    .micro {
+      margin-top: 24px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--muted)
+    }
+
+    .micro b {
+      color: var(--accent);
+      margin: 0 6px
+    }
+
+    .hero-note {
+      border-left: 1px solid var(--line);
+      padding: 10px 0 10px 30px
+    }
+
+    .hero-note>span {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 2px
+    }
+
+    .hero-note strong {
+      display: block;
+      font-size: 32px;
+      line-height: 1.12;
+      margin-top: 16px;
+      letter-spacing: -1px
+    }
+
+    .hero-note a {
+      color: var(--accent);
+      font-size: 13px
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 20px
+    }
+
+    h2 {
+      font-size: clamp(26px, 3vw, 39px);
+      letter-spacing: -1.3px;
+      margin: 8px 0 0
+    }
+
+    .studio {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--panel)
+    }
+
+    .viewer {
+      position: relative;
+      min-height: 610px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(ellipse at 50% 40%, #294557 0%, #152638 56%, #101d2b 100%);
+      overflow: hidden
+    }
+
+    .viewer-top,
+    .viewer-bottom {
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 20px;
+      gap: 8px;
+      position: relative;
+      pointer-events: none
+    }
+
+    .viewer-top button,
+    .viewer-bottom button {
+      pointer-events: auto
+    }
+
+    .live {
+      font-size: 10px;
+      letter-spacing: 1.4px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 7px
+    }
+
+    .icon-btn {
+      font-size: 12px;
+      padding: 8px 10px;
+      background: #102030c9
+    }
+
+    .icon-btn:hover,
+    .outline:hover {
+      border-color: var(--accent)
+    }
+
+    #model {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      inset: 0;
+      touch-action: none;
+      cursor: grab;
+      outline-offset: -3px
+    }
+
+    #model:active {
+      cursor: grabbing
+    }
+
+    .viewer-bottom {
+      margin-top: auto;
+      padding-bottom: 38px
+    }
+
+    .viewer-bottom b {
+      font-size: 12px;
+      letter-spacing: 1px
+    }
+
+    .viewer-bottom small {
+      display: block;
+      color: var(--muted);
+      margin-top: 4px
+    }
+
+    .view-actions {
+      display: flex;
+      gap: 6px
+    }
+
+    .viewer-hint {
+      position: absolute;
+      bottom: 0;
+      text-align: center;
+      width: 100%;
+      font-size: 11px;
+      color: var(--muted);
+      pointer-events: none
+    }
+
+    .controls {
+      padding: 23px 24px;
+      background: var(--panel);
+      border-left: 1px solid var(--line)
+    }
+
+    .control-head,
+    .range-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px
+    }
+
+    .control-head>span {
+      font-size: 11px;
+      letter-spacing: 1.1px;
+      color: var(--accent);
+      font-weight: 750
+    }
+
+    .text-btn {
+      background: none;
+      border: 0;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 0
+    }
+
+    .control-group {
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 650;
+      margin-bottom: 9px
+    }
+
+    .range-title label {
+      margin: 0
+    }
+
+    .range-title output {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700
+    }
+
+    .seg,
+    .accessories {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px
+    }
+
+    .seg button,
+    .accessories button {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #102030;
+      padding: 9px 8px;
+      font-size: 13px;
+      text-align: center
+    }
+
+    .seg button[aria-pressed=true],
+    .accessories button[aria-pressed=true] {
+      background: #173e40;
+      color: var(--accent);
+      border-color: var(--accent)
+    }
+
+    input[type=range] {
+      width: 100%;
+      accent-color: var(--accent);
+      margin: 13px 0 3px
+    }
+
+    .range-label {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    .note {
+      display: block;
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--muted);
+      margin: 9px 0 0
+    }
+
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent
+    }
+
+    .swatch[aria-pressed=true] {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px
+    }
+
+    .wood {
+      background: #bf9469
+    }
+
+    .dark {
+      background: #454d57
+    }
+
+    .cream {
+      background: #e5dfc9
+    }
+
+    #finishName {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .buy-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      padding-top: 18px
+    }
+
+    .buy-line .primary {
+      font-size: 12px;
+      padding: 12px 13px
+    }
+
+    .features {
+      padding: 64px 0
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 25px
+    }
+
+    .feature-grid article {
+      background: var(--panel);
+      padding: 22px;
+      border-radius: 12px;
+      border: 1px solid var(--line)
+    }
+
+    .feature-grid article>span {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700
+    }
+
+    .feature-grid h3 {
+      font-size: 18px;
+      margin: 16px 0 6px
+    }
+
+    .feature-grid p {
+      font-size: 14px;
+      min-height: 68px
+    }
+
+    .feature-grid button {
+      border: 0;
+      background: none;
+      color: var(--accent);
+      padding: 0;
+      font-size: 13px
+    }
+
+    .closing {
+      background: var(--panel);
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 45px
+    }
+
+    .closing p {
+      margin: 8px 0 0
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 6%;
+      font-weight: 800;
+      letter-spacing: 1px
+    }
+
+    footer span:last-child {
+      font-weight: 400;
+      letter-spacing: 0;
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: 14px
+    }
+
+    dialog {
+      color: var(--text);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 25px;
+      width: min(480px, 92vw);
+      max-height: 90vh;
+      overflow: auto
+    }
+
+    dialog::backdrop {
+      background: #050b12bb
+    }
+
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px
+    }
+
+    .dialog-head h2 {
+      margin: 0
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .cart-item small {
+      display: block;
+      color: var(--muted);
+      margin-top: 6px
+    }
+
+    .qty {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .qty button {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      border-radius: 5px;
+      padding: 4px 9px
+    }
+
+    .total {
+      display: flex;
+      justify-content: space-between;
+      margin: 18px 0;
+      font-size: 20px
+    }
+
+    .total strong {
+      color: var(--amber)
+    }
+
+    #cartSummary .primary,
+    #orderForm .primary {
+      width: 100%
+    }
+
+    #orderForm input {
+      display: block;
+      width: 100%;
+      margin: 8px 0 16px;
+      padding: 11px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: var(--text)
+    }
+
+    #confirmation {
+      padding: 20px 0;
+      color: var(--accent);
+      line-height: 1.6
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 20px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 10;
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 9px;
+      transition: .2s;
+      max-width: 90vw;
+      text-align: center
+    }
+
+    #toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1
+    }
+
+    .studio:fullscreen {
+      border-radius: 0;
+      display: grid;
+      width: 100%;
+      height: 100%;
+      grid-template-columns: minmax(0, 1.8fr) minmax(320px, 420px);
+      overflow: auto
+    }
+
+    .studio:fullscreen .viewer {
+      min-height: 100%
+    }
+
+    .studio:fullscreen .controls {
+      overflow: auto
+    }
+
+    .studio:fullscreen .viewer-top {
+      padding-top: 24px
+    }
+
+    .studio:fullscreen .viewer-top:after {
+      content: 'ESC para sair';
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    @media(max-width:900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 42px 0 32px
+      }
+
+      .hero-note {
+        display: none
+      }
+
+      .studio {
+        grid-template-columns: 1fr
+      }
+
+      .viewer {
+        min-height: 480px
+      }
+
+      .controls {
+        border-left: 0;
+        border-top: 1px solid var(--line)
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .studio:fullscreen {
+        grid-template-columns: 1fr;
+        display: block
+      }
+
+      .studio:fullscreen .viewer {
+        min-height: 60vh
+      }
+    }
+
+    @media(max-width:550px) {
+      nav {
+        display: none
+      }
+
+      .top,
+      main {
+        padding-left: 4%;
+        padding-right: 4%
+      }
+
+      .hero-actions {
+        gap: 12px;
+        flex-wrap: wrap
+      }
+
+      .viewer {
+        min-height: 390px
+      }
+
+      .viewer-top,
+      .viewer-bottom {
+        padding-left: 10px;
+        padding-right: 10px
+      }
+
+      .live {
+        font-size: 9px;
+        letter-spacing: .5px
+      }
+
+      .features {
+        padding: 40px 0
+      }
+
+      .feature-grid {
+        gap: 8px
+      }
+
+      .feature-grid article {
+        padding: 14px
+      }
+
+      .feature-grid p {
+        min-height: 0
+      }
+
+      .closing {
+        display: block;
+        padding: 20px
+      }
+
+      .closing button {
+        margin-top: 18px
+      }
+
+      .section-head .outline {
+        font-size: 12px;
+        padding: 8px
+      }
+
+      .buy-line {
+        flex-wrap: wrap
+      }
+
+      footer span:last-child {
+        display: block;
+        margin: 10px 0 0
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top"><a class="logo" href="#inicio"><span class="mark">A</span> APOIA<span class="dot">.</span></a>
+    <nav><a href="#inicio">Produto</a><a href="#simulador">Experimente</a><a href="#beneficios">Diferenciais</a></nav>
+    <button class="cart-btn" id="cartOpen">Sacola <span id="cartCount">0</span></button>
+  </header>
+  <main id="inicio">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><i></i> PITCH DE VENDAS / PRODUTO CONCEITUAL</div>
+        <h1>Sua mesa de trabalho <em>vai com você.</em></h1>
+        <p>Estude, trabalhe e leia onde quiser. Uma miniestação dobrável, ajustável e portátil que transforma qualquer
+          canto em seu espaço de trabalho.</p>
+        <div class="hero-actions"><a class="primary" href="#simulador">Experimentar em 3D <span>↗</span></a>
+          <div class="price"><small>OFERTA DE LANÇAMENTO</small><strong>R$ 129,90</strong></div>
+        </div>
+        <div class="micro">DOBRÁVEL <b>•</b> LEVE <b>•</b> PORTÁTIL</div>
+      </div>
+      <aside class="hero-note"><span>01 / APRESENTAÇÃO</span><strong>Uma mesa.<br>Infinitos lugares.</strong>
+        <p>Da cama ao sofá, do estudo ao home office.</p><a href="#simulador">Conheça o funcionamento ↓</a>
+      </aside>
+    </section>
+    <section id="simulador" class="sim-section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">01 / DEMONSTRAÇÃO AO VIVO</div>
+          <h2>Experimente o APOIA.</h2>
+        </div><button class="outline" id="full">⛶ Tela cheia</button>
+      </div>
+      <div class="studio" id="studio">
+        <div class="viewer">
+          <div class="viewer-top"><span class="live"><i></i> MODELO 3D INTERATIVO</span><button class="icon-btn"
+              id="resetView" title="Restaurar câmera">↻ Vista inicial</button></div><canvas id="model" tabindex="0"
+            aria-label="Modelo tridimensional do APOIA. Arraste ou use as setas para girar."></canvas>
+          <div class="viewer-bottom">
+            <div><b id="modelStatus">MESA ABERTA</b><small id="specText">30 cm · 0°</small></div>
+            <div class="view-actions"><button id="spin" class="icon-btn" aria-pressed="false">⟳ Girar
+                360°</button><button id="zoomOut" class="icon-btn" aria-label="Diminuir zoom">−</button><button
+                id="zoomIn" class="icon-btn" aria-label="Aumentar zoom">+</button></div>
+          </div>
+          <p class="viewer-hint">Arraste para girar • role para aproximar • setas do teclado para girar</p>
+        </div>
+        <aside class="controls">
+          <div class="control-head"><span>CONFIGURE SEU APOIA</span><button class="text-btn"
+              id="resetAll">Restaurar</button></div>
+          <div class="control-group"><label>01. Estrutura</label>
+            <div class="seg"><button id="openDesk" aria-pressed="true">Aberta</button><button id="closeDesk"
+                aria-pressed="false">Dobrada</button></div>
+          </div>
+          <div class="control-group">
+            <div class="range-title"><label for="height">02. Altura</label><output id="heightVal">30 cm</output></div>
+            <input type="range" id="height" min="24" max="36" value="30" step="1">
+            <div class="range-label"><span>24 cm</span><span>36 cm</span></div>
+          </div>
+          <div class="control-group">
+            <div class="range-title"><label for="tilt">03. Inclinação</label><output id="tiltVal">0°</output></div>
+            <input type="range" id="tilt" min="0" max="45" value="0" step="1">
+            <div class="range-label"><span>0°</span><span>45°</span></div>
+          </div>
+          <div class="control-group"><label>04. Acessórios de demonstração</label>
+            <div class="accessories"><button data-access="laptop" aria-pressed="true">▱ Notebook</button><button
+                data-access="phone" aria-pressed="true">▯ Celular</button><button data-access="tablet"
+                aria-pressed="false">▭ Tablet</button><button data-access="cup" aria-pressed="true">♨ Copo</button>
+            </div><small class="note">Acessórios ilustrativos, não inclusos. Celular e tablet compartilham o
+              suporte.</small>
+          </div>
+          <div class="control-group finish"><label>05. Acabamento do protótipo</label>
+            <div class="swatches"><button data-color="wood" class="swatch wood" aria-pressed="true"
+                aria-label="Madeira natural" title="Madeira natural"></button><button data-color="dark"
+                class="swatch dark" aria-pressed="false" aria-label="Grafite" title="Grafite"></button><button
+                data-color="cream" class="swatch cream" aria-pressed="false" aria-label="Creme"
+                title="Creme"></button><span id="finishName">Madeira natural</span></div>
+          </div>
+          <div class="buy-line">
+            <div><small>PREÇO SUGERIDO</small><strong>R$ 129,90</strong></div><button class="primary"
+              id="addCart">Adicionar à sacola</button>
+          </div><small class="note">Simulação acadêmica · Nenhuma cobrança real.</small>
+        </aside>
+      </div>
+    </section>
+    <section id="beneficios" class="features">
+      <div class="eyebrow">02 / POR QUE APOIA?</div>
+      <h2>Pequenos detalhes. Grande diferença.</h2>
+      <div class="feature-grid">
+        <article><span>01</span>
+          <h3>Altura e inclinação</h3>
+          <p>Ajuste a posição da superfície conforme a atividade.</p><button data-demo="adjust">Demonstrar ↗</button>
+        </article>
+        <article><span>02</span>
+          <h3>Tudo no seu lugar</h3>
+          <p>Suporte para celular ou tablet, copo e acessórios.</p><button data-demo="access">Demonstrar ↗</button>
+        </article>
+        <article><span>03</span>
+          <h3>Estabilidade</h3>
+          <p>Pés com acabamento antiderrapante, pensados para apoiar a mesa.</p><button data-demo="feet">Demonstrar
+            ↗</button>
+        </article>
+        <article><span>04</span>
+          <h3>Leve e dobrável</h3>
+          <p>Feche a estrutura e guarde ao lado da mochila.</p><button data-demo="fold">Demonstrar ↗</button>
+        </article>
+      </div>
+    </section>
+    <section class="closing">
+      <div>
+        <div class="eyebrow">OFERTA DE LANÇAMENTO</div>
+        <h2>Leve sua mesa com você.</h2>
+        <p>Quem quer garantir o seu APOIA?</p>
+      </div><button class="primary" id="buyBottom">Garantir meu APOIA · R$ 129,90</button>
+    </section>
+  </main>
+  <footer>APOIA<span class="dot">.</span> <span>Protótipo digital para atividade acadêmica. Dimensões, acabamentos e
+      recursos são propostas conceituais, sem validação física.</span></footer>
+  <dialog id="cart">
+    <div class="dialog-head">
+      <h2>Sua sacola</h2><button class="icon-btn" id="cartClose" aria-label="Fechar">✕</button>
+    </div>
+    <div id="cartItems"></div>
+    <div id="cartSummary"></div>
+    <div id="checkout" hidden>
+      <h3>Finalizar pedido demonstrativo</h3>
+      <form id="orderForm"><label>Nome para o pedido<input id="customer" required maxlength="80"
+            placeholder="Ex.: Cliente demonstração"></label><button class="primary" type="submit">Confirmar pedido
+          simulado</button></form>
+    </div>
+    <div id="confirmation" role="status" hidden></div>
+    <p class="note">Nenhum pagamento ou envio real será realizado. Nenhum dado é enviado a servidores.</p>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script>'use strict';
+    const $ = id => document.getElementById(id), canvas = $('model'), ctx = canvas.getContext('2d');
+    const initial = { open: true, height: 30, tilt: 0, laptop: true, phone: true, tablet: false, cup: true, color: 'wood' };
+    let state = { ...initial }, cam = { yaw: -.61, pitch: .42, zoom: 1 }, pose = { open: 1, height: 30, tilt: 0 }, spinning = false, feetView = false, dirty = true;
+    const finishes = { wood: { name: 'Madeira natural', top: '#c89e72', edge: '#a77a51' }, dark: { name: 'Grafite', top: '#58616a', edge: '#353e47' }, cream: { name: 'Creme', top: '#eee4cc', edge: '#bdb59f' } };
+    const rad = a => a * Math.PI / 180, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), mix = (a, b, t) => a + (b - a) * t;
+    let faces = [], W = 0, H = 0, scale = 1, centerY = 15;
+    const V = (x, y, z) => [x, y, z], add = (a, b) => a.map((v, i) => v + b[i]), sub = (a, b) => a.map((v, i) => v - b[i]), mul = (a, s) => a.map(v => v * s), dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => mul(a, 1 / (Math.hypot(...a) || 1));
+    const identity = p => p;
+    function face(pts, color) { const normal = unit(cross(sub(pts[1], pts[0]), sub(pts[2], pts[0]))); faces.push({ pts, color, normal }); }
+    function box(x, y, z, w, h, d, color, transform = identity, edge = color) { const v = [V(x - w / 2, y - h / 2, z - d / 2), V(x + w / 2, y - h / 2, z - d / 2), V(x + w / 2, y + h / 2, z - d / 2), V(x - w / 2, y + h / 2, z - d / 2), V(x - w / 2, y - h / 2, z + d / 2), V(x + w / 2, y - h / 2, z + d / 2), V(x + w / 2, y + h / 2, z + d / 2), V(x - w / 2, y + h / 2, z + d / 2)].map(transform);[[0, 3, 2, 1], [4, 5, 6, 7], [0, 4, 7, 3], [1, 2, 6, 5], [3, 7, 6, 2], [0, 1, 5, 4]].forEach((f, i) => face(f.map(j => v[j]), i === 4 ? color : edge)); }
+    function beam(a, b, w, d, color) { let dir = unit(sub(b, a)), ref = Math.abs(dir[2]) > .9 ? V(1, 0, 0) : V(0, 0, 1), ax = unit(cross(dir, ref)), az = unit(cross(ax, dir)), mid = mul(add(a, b), .5); box(0, 0, 0, w, Math.hypot(...sub(b, a)), d, color, p => add(mid, add(add(mul(ax, p[0]), mul(dir, p[1])), mul(az, p[2])))); }
+    function cylinder(x, y, z, r, h, color, transform = identity, rt = r, n = 24, cap = true) { let bot = [], top = []; for (let i = 0; i < n; i++) { let a = i * 2 * Math.PI / n; bot.push(transform(V(x + Math.cos(a) * r, y - h / 2, z + Math.sin(a) * r))); top.push(transform(V(x + Math.cos(a) * rt, y + h / 2, z + Math.sin(a) * rt))); } for (let i = 0; i < n; i++) { let j = (i + 1) % n; face([bot[i], top[i], top[j], bot[j]], color); } if (cap) { face([...top].reverse(), color); face(bot, color); } }
+    function ring(x, y, z, outer, inner, color, transform = identity, n = 28) { for (let i = 0; i < n; i++) { let a = i * 2 * Math.PI / n, b = (i + 1) * 2 * Math.PI / n, p = (r, t) => transform(V(x + r * Math.cos(t), y, z + r * Math.sin(t))); face([p(outer, a), p(inner, a), p(inner, b), p(outer, b)], color); } }
+    function rotateX(p, angle, pivot) { const q = sub(p, pivot), c = Math.cos(angle), s = Math.sin(angle); return add(pivot, V(q[0], q[1] * c - q[2] * s, q[1] * s + q[2] * c)); }
+    function build() {
+      faces = []; const f = finishes[state.color], a = rad(pose.tilt), open = pose.open, tabletop = 4 + open * (pose.height - 4); centerY = mix(4, pose.height * .67 + (state.laptop ? pose.tilt * .20 : pose.tilt * .08), open); const flat = p => add(p, V(0, tabletop, 0)), inclined = p => flat(rotateX(p, a, V(0, 1, 19)));
+      // The frame remains horizontal; the left work surface pivots at its front edge.
+      box(0, -1.2, 0, 60, 2.4, 40, '#46515a', flat, '#2b3943'); box(0, .1, 0, 59.6, .6, 39.6, f.edge, flat);
+      box(-9.3, 1.35, 0, 40.2, 1.9, 39, f.top, inclined, f.edge); box(20.5, 1.35, 0, 18.8, 1.9, 39, f.top, flat, f.edge);
+      // Discrete retaining lip, hinge joints and fixed accessory tray.
+      box(-9.3, 3, 17.5, 33, 1.35, 1.4, '#404d55', inclined); box(20.5, 2.42, -13, 15, .3, 2.5, '#273640', flat); box(20.5, 2.9, -14.5, 15, .9, .8, '#67737b', flat);
+      cylinder(21, 2.32, 9, 5.2, .13, '#293842', flat); ring(21, 2.42, 9, 5.9, 5.1, '#7b8588', flat); cylinder(21, 2.39, 9, 4.7, .13, '#192a35', flat);
+      box(20.5, 2.42, 0, 13, .16, 3.3, '#947b60', flat);
+      for (let x of [-24, 5]) cylinder(x, .52, 17.5, 1.2, .9, '#56636c', flat);
+      // Support braces under the inclined top, shown only as the panel rises.
+      if (pose.tilt > .5) for (let x of [-24, 5]) { beam(flat(V(x, 0, -10)), inclined(V(x, .3, -12)), 1.1, 1.1, '#52616a'); box(x, .3, -10, 3, .5, 6, '#40515e', flat); }
+      // Folding U-shaped legs, with nested telescopic members and rubber feet.
+      const foldAngle = (1 - open) * Math.PI / 2, len = mix(23, pose.height - 2.8, open);
+      for (const side of [-1, 1]) { const end = []; for (const z of [-15.7, 15.7]) { let hinge = V(side * 26, tabletop - 2.2, z), tip = add(hinge, V(-side * Math.sin(foldAngle) * len, -Math.cos(foldAngle) * len, 0)); let joint = add(hinge, mul(sub(tip, hinge), .63)); box(hinge[0], hinge[1], z, 3.7, 2.7, 3.7, '#44535d'); beam(hinge, joint, 2.5, 2.5, '#667783'); beam(joint, tip, 1.8, 1.8, '#a5b5be'); let rubberStart = add(tip, mul(unit(sub(hinge, tip)), 1.8)); beam(rubberStart, tip, 3, 3, '#222b32'); if (feetView) box(tip[0], tip[1] - .3, tip[2], 3.6, .6, 3.6, '#2fd6be'); end.push(add(hinge, mul(sub(tip, hinge), .82))); } beam(end[0], end[1], 1.8, 1.8, '#657682'); }
+      if (open > .985) {
+        if (state.laptop) { const lap = p => inclined(add(p, V(-9.3, 2.75, -.5))); box(0, .55, 2, 31, 1.1, 20.7, '#aab4bd', lap, '#747e87'); box(0, 1.13, -.5, 27, .12, 12.7, '#263540', lap); for (let r = 0; r < 5; r++)for (let c = 0; c < 13; c++)box(-12 + c * 2, 1.23, -5.6 + r * 2.15, 1.6, .17, 1.65, '#46545e', lap); box(0, 1.15, 8.4, 9, .09, 4.8, '#8998a3', lap); const screen = p => lap(rotateX(p, rad(-12), V(0, 0, -8.1))); box(0, 10, -8.1, 31, 19.5, .85, '#667683', screen, '#53616b'); box(0, 10, -7.61, 29.2, 17.5, .13, '#102c3c', screen); box(0, 10, -7.51, 27.8, 15.9, .06, '#2b5f70', screen); box(-7, 14, -7.46, 11.5, .45, .05, '#6be0cf', screen); box(-3, 12, -7.45, 19.5, .3, .05, '#8baab6', screen); box(-5, 10.7, -7.45, 15.5, .3, .05, '#8baab6', screen); box(0, 5.6, -7.44, 21, 5, .05, '#214556', screen); box(-7, 5.6, -7.39, 5, 2.5, .05, '#2fd6be', screen); }
+        if (state.phone || state.tablet) { const tablet = state.tablet, w = tablet ? 13 : 6.5, h = tablet ? 9.5 : 12.3, device = p => flat(rotateX(add(p, V(20.5, 2.55, -13)), rad(-13), V(20.5, 2.55, -13))); box(0, h / 2, 0, w, h, .65, '#26333d', device); box(0, h / 2, .37, w - .7, h - 1.1, .1, '#366d7d', device); box(0, h * .68, .44, w - 1.6, .28, .05, '#81e2d5', device); box(0, h * .5, .44, w - 2, .18, .05, '#a3c5cc', device); }
+        if (state.cup) { cylinder(21, 6.7, 9, 3.5, 8.4, '#e8e0cc', flat, 4.25, 28, false); cylinder(21, 10.5, 9, 3.84, .15, '#6b4932', flat); ring(21, 10.91, 9, 4.3, 3.83, '#f9f0de', flat); for (let i = 0; i < 10; i++) { let a = (i / 10) * Math.PI * 2, b = ((i + 1) / 10) * Math.PI * 2; beam(flat(V(25.5 + Math.cos(a) * 2.25, 7.6 + Math.sin(a) * 2.6, 9)), flat(V(25.5 + Math.cos(b) * 2.25, 7.6 + Math.sin(b) * 2.6, 9)), .8, .8, '#e8e0cc'); } }
+      }
+    }
+    function shade(hex, k) { let n = parseInt(hex.slice(1), 16); return `rgb(${[n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(clamp(v * k, 0, 255))).join(',')})`; }
+    // GPU depth-buffer rendering, with a Canvas fallback if WebGL is unavailable.
+    const gpuCanvas = document.createElement('canvas'); let gl = null, program = null, buffer = null, positionLoc = -1, colorLoc = -1;
+    try { gl = gpuCanvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: true }); if (gl) { const shader = (type, source) => { let sh = gl.createShader(type); gl.shaderSource(sh, source); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(sh)); return sh; }; program = gl.createProgram(); gl.attachShader(program, shader(gl.VERTEX_SHADER, 'attribute vec3 position; attribute vec3 color; varying vec3 vColor; void main(){gl_Position=vec4(position,1.0);vColor=color;}')); gl.attachShader(program, shader(gl.FRAGMENT_SHADER, 'precision mediump float; varying vec3 vColor; void main(){gl_FragColor=vec4(vColor,1.0);}')); gl.linkProgram(program); if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error('WebGL program'); buffer = gl.createBuffer(); positionLoc = gl.getAttribLocation(program, 'position'); colorLoc = gl.getAttribLocation(program, 'color'); } } catch { gl = null; }
+    function gpuRender(project, view, light) { if (!gl || gl.isContextLost()) return false; let w = canvas.width, h = canvas.height; if (gpuCanvas.width !== w || gpuCanvas.height !== h) { gpuCanvas.width = w; gpuCanvas.height = h; } const verts = []; for (const f of faces) { if (dot(f.normal, view) <= .00001) continue; const k = .69 + .36 * Math.max(0, dot(f.normal, light)), n = parseInt(f.color.slice(1), 16), col = [n >> 16, (n >> 8) & 255, n & 255].map(v => clamp(v * k / 255, 0, 1)); const projected = f.pts.map(project); for (let i = 1; i < projected.length - 1; i++)for (const p of [projected[0], projected[i], projected[i + 1]]) verts.push(p[0] / W * 2 - 1, 1 - p[1] / H * 2, -p[2] / 120, ...col); } gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clearDepth(1); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(program); gl.bindBuffer(gl.ARRAY_BUFFER, buffer); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(positionLoc); gl.vertexAttribPointer(positionLoc, 3, gl.FLOAT, false, 24, 0); gl.enableVertexAttribArray(colorLoc); gl.vertexAttribPointer(colorLoc, 3, gl.FLOAT, false, 24, 12); gl.drawArrays(gl.TRIANGLES, 0, verts.length / 6); ctx.drawImage(gpuCanvas, 0, 0, W, H); return true; }
+    // Software depth buffer: no graphics driver or external library required.
+    const softCanvas = document.createElement('canvas'), softCtx = softCanvas.getContext('2d'); let depthBuffer = null, bitmap = null;
+    function softwareRender(project, view, light) {
+      const ratio = Math.min(1, 820 / W, 680 / H), w = Math.max(1, Math.round(W * ratio)), h = Math.max(1, Math.round(H * ratio)); if (softCanvas.width !== w || softCanvas.height !== h || !bitmap) { softCanvas.width = w; softCanvas.height = h; bitmap = softCtx.createImageData(w, h); depthBuffer = new Float32Array(w * h); } depthBuffer.fill(-Infinity); const pixels = bitmap.data; pixels.fill(0); const edge = (a, b, x, y) => (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]);
+      for (const f of faces) { if (dot(f.normal, view) <= .00001) continue; const k = .69 + .36 * Math.max(0, dot(f.normal, light)), n = parseInt(f.color.slice(1), 16), r = Math.round(clamp((n >> 16) * k, 0, 255)), g = Math.round(clamp(((n >> 8) & 255) * k, 0, 255)), b = Math.round(clamp((n & 255) * k, 0, 255)); const pts = f.pts.map(p => { let a = project(p); return [a[0] * ratio, a[1] * ratio, a[2]]; }); for (let t = 1; t < pts.length - 1; t++) { const a = pts[0], b1 = pts[t], c = pts[t + 1], area = edge(a, b1, c[0], c[1]); if (Math.abs(area) < 1e-6) continue; const xmin = Math.max(0, Math.floor(Math.min(a[0], b1[0], c[0]))), xmax = Math.min(w - 1, Math.ceil(Math.max(a[0], b1[0], c[0]))), ymin = Math.max(0, Math.floor(Math.min(a[1], b1[1], c[1]))), ymax = Math.min(h - 1, Math.ceil(Math.max(a[1], b1[1], c[1]))); const inv = 1 / area; for (let y = ymin; y <= ymax; y++)for (let x = xmin; x <= xmax; x++) { const u = edge(b1, c, x + .5, y + .5) * inv, v = edge(c, a, x + .5, y + .5) * inv, q = 1 - u - v; if (u < -.00001 || v < -.00001 || q < -.00001) continue; const z = u * a[2] + v * b1[2] + q * c[2], i = y * w + x; if (z >= depthBuffer[i]) { depthBuffer[i] = z; const j = i * 4; pixels[j] = r; pixels[j + 1] = g; pixels[j + 2] = b; pixels[j + 3] = 255; } } } } softCtx.putImageData(bitmap, 0, 0); ctx.drawImage(softCanvas, 0, 0, W, H);
+    }
+    function render() {
+      if (!W || !H) return; ctx.clearRect(0, 0, W, H); const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch), view = V(sy * cp, sp, cy * cp); scale = Math.min(W / 100, H / 87) * cam.zoom * (1 - .10 * pose.tilt / 45); const project = p => { let x = p[0] * cy - p[2] * sy, z = p[0] * sy + p[2] * cy, y = p[1] - centerY; return [W * .5 + x * scale, H * .51 - (y * cp - z * sp) * scale, y * sp + z * cp]; };
+      const line = (a, b, c) => { const p = project(a), q = project(b); ctx.strokeStyle = c; ctx.lineWidth = .75; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); };
+      for (let i = -50; i <= 50; i += 10) { line(V(i, 0, -40), V(i, 0, 40), '#829eae18'); line(V(-50, 0, i * .8), V(50, 0, i * .8), '#829eae18'); }
+      const sh = project(V(0, 0, 0)); ctx.save(); ctx.translate(sh[0], sh[1]); ctx.scale(1, Math.max(.18, Math.abs(sp))); let grd = ctx.createRadialGradient(0, 0, 0, 0, 0, 36 * scale); grd.addColorStop(0, '#02070bb0'); grd.addColorStop(1, '#02070b00'); ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(0, 0, 36 * scale, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      build(); const light = unit(V(-.5, 1, .7)); if (!gpuRender(project, view, light)) softwareRender(project, view, light);
+    }
+
+    function resize() { const r = canvas.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); dirty = true; }
+    new ResizeObserver(resize).observe(canvas); let last = 0; function tick(t) { const dt = Math.min(50, t - last || 16); last = t; const targets = { open: state.open ? 1 : 0, height: state.height, tilt: state.open ? state.tilt : 0 }; for (const k in targets) { let diff = targets[k] - pose[k]; if (Math.abs(diff) > .001) { pose[k] += diff * (1 - Math.exp(-dt / 130)); dirty = true; } else if (diff) { pose[k] = targets[k]; dirty = true; } } if (spinning) { cam.yaw += dt * .00065; dirty = true; } if (dirty) { render(); dirty = false; } requestAnimationFrame(tick); } requestAnimationFrame(tick);
+    function sync() { const o = state.open; $('openDesk').setAttribute('aria-pressed', o); $('closeDesk').setAttribute('aria-pressed', !o); $('height').value = state.height; $('tilt').value = state.tilt; $('height').disabled = $('tilt').disabled = !o; $('heightVal').value = state.height + ' cm'; $('tiltVal').value = state.tilt + '°'; $('modelStatus').textContent = o ? 'MESA ABERTA' : 'MESA DOBRADA'; $('specText').textContent = o ? `${state.height} cm · ${state.tilt}°` : 'Estrutura compacta'; document.querySelectorAll('[data-access]').forEach(b => { b.setAttribute('aria-pressed', state[b.dataset.access]); b.disabled = !o; }); document.querySelectorAll('[data-color]').forEach(b => b.setAttribute('aria-pressed', b.dataset.color === state.color)); $('finishName').textContent = finishes[state.color].name; dirty = true; }
+    function setOpen(o) { state.open = o; feetView = false; sync(); } function setSpin(on) { spinning = on; $('spin').setAttribute('aria-pressed', on); $('spin').textContent = on ? 'Ⅱ Pausar rotação' : '⟳ Girar 360°'; }
+    $('openDesk').onclick = () => setOpen(true); $('closeDesk').onclick = () => setOpen(false); $('height').oninput = e => { state.height = +e.target.value; sync(); }; $('tilt').oninput = e => { state.tilt = +e.target.value; sync(); }; document.querySelectorAll('[data-access]').forEach(b => b.onclick = () => { let k = b.dataset.access; state[k] = !state[k]; if (k === 'phone' && state.phone) state.tablet = false; if (k === 'tablet' && state.tablet) state.phone = false; sync(); }); document.querySelectorAll('[data-color]').forEach(b => b.onclick = () => { state.color = b.dataset.color; sync(); }); function resetView() { cam = { yaw: -.61, pitch: .42, zoom: 1 }; feetView = false; setSpin(false); dirty = true; } $('resetView').onclick = resetView; $('resetAll').onclick = () => { state = { ...initial }; resetView(); sync(); }; $('spin').onclick = () => setSpin(!spinning); function zoom(d) { cam.zoom = clamp(cam.zoom + d, .65, 1.65); dirty = true; } $('zoomIn').onclick = () => zoom(.12); $('zoomOut').onclick = () => zoom(-.12);
+    let drag = null; canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; setSpin(false); }); canvas.addEventListener('pointermove', e => { if (!drag || drag.id !== e.pointerId) return; cam.yaw += (e.clientX - drag.x) * .009; cam.pitch = clamp(cam.pitch + (e.clientY - drag.y) * .006, -.65, 1.35); drag.x = e.clientX; drag.y = e.clientY; dirty = true; }); for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(event, () => drag = null); canvas.addEventListener('wheel', e => { e.preventDefault(); zoom(e.deltaY < 0 ? .07 : -.07); }, { passive: false }); canvas.addEventListener('keydown', e => { let k = e.key; if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '-'].includes(k)) return; e.preventDefault(); setSpin(false); if (k === 'ArrowLeft') cam.yaw -= .12; if (k === 'ArrowRight') cam.yaw += .12; if (k === 'ArrowUp') cam.pitch = clamp(cam.pitch + .12, -.65, 1.35); if (k === 'ArrowDown') cam.pitch = clamp(cam.pitch - .12, -.65, 1.35); if (k === '+') zoom(.1); if (k === '-') zoom(-.1); dirty = true; });
+    $('full').onclick = async () => { try { if (document.fullscreenElement) await document.exitFullscreen(); else await $('studio').requestFullscreen(); } catch { toast('Tela cheia indisponível. Use F11 no navegador.'); } };
+    document.querySelectorAll('[data-demo]').forEach(b => b.onclick = () => { resetView(); switch (b.dataset.demo) { case 'adjust': state.open = true; state.height = 36; state.tilt = 25; break; case 'access': state.open = true; state.tilt = 0; state.laptop = true; state.tablet = true; state.phone = false; state.cup = true; break; case 'feet': state.open = true; state.height = 36; state.tilt = 0; state.laptop = false; state.phone = false; state.tablet = false; state.cup = false; cam.pitch = -.12; feetView = true; break; case 'fold': state.open = false; break; }sync(); $('simulador').scrollIntoView({ behavior: 'smooth' }); });
+    // Local demo cart. Storage is optional: opening via file:// can restrict it on some browsers.
+    let cart = {}; try { let raw = JSON.parse(localStorage.getItem('apoia-cart-v1') || '{}'); for (const k of Object.keys(finishes)) { let n = Number(raw[k]); if (Number.isInteger(n) && n > 0) cart[k] = Math.min(n, 99); } } catch { } const brl = n => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); let toastTimer; function toast(s) { $('toast').textContent = s; $('toast').classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2500); } function count() { return Object.values(cart).reduce((a, b) => a + b, 0); } function saveCart() { try { localStorage.setItem('apoia-cart-v1', JSON.stringify(cart)); } catch { } $('cartCount').textContent = count(); } function addCart() { cart[state.color] = Math.min(99, (cart[state.color] || 0) + 1); saveCart(); toast('APOIA adicionado à sacola!'); } function renderCart() { let c = count(); $('cartItems').innerHTML = c ? Object.entries(cart).map(([k, n]) => `<div class="cart-item"><div><b>APOIA · ${finishes[k].name}</b><small>${brl(129.9 * n)}</small></div><div class="qty"><button data-key="${k}" data-delta="-1" aria-label="Diminuir quantidade">−</button><span>${n}</span><button data-key="${k}" data-delta="1" aria-label="Aumentar quantidade">+</button></div></div>`).join('') : '<p>Sua sacola está vazia.</p>'; $('cartSummary').innerHTML = c ? `<div class="total"><span>Total</span><strong>${brl(c * 129.9)}</strong></div><button class="primary" id="checkoutBtn">Continuar pedido</button>` : ''; if (c) $('checkoutBtn').onclick = () => { $('checkout').hidden = false; $('customer').focus(); }; else $('checkout').hidden = true; }
+    function openCart() { $('confirmation').hidden = true; $('checkout').hidden = true; renderCart(); if (!$('cart').open) $('cart').showModal(); } function closeCart() { $('cart').close(); } $('cartOpen').onclick = openCart; $('cartClose').onclick = closeCart; $('cart').addEventListener('click', e => { if (e.target === $('cart')) closeCart(); }); $('addCart').onclick = addCart; $('buyBottom').onclick = () => { addCart(); openCart(); }; $('cartItems').onclick = e => { const b = e.target.closest('[data-key]'); if (!b) return; let k = b.dataset.key; cart[k] = clamp((cart[k] || 0) + Number(b.dataset.delta), 0, 99); if (!cart[k]) delete cart[k]; saveCart(); renderCart(); }; $('orderForm').onsubmit = e => { e.preventDefault(); if (!count()) return; const name = $('customer').value.trim(); if (!name) return; let total = brl(count() * 129.9), code = 'AP-' + Date.now().toString().slice(-6); $('confirmation').textContent = `Pedido demonstrativo ${code} confirmado para ${name}! Total: ${total}. Nenhum pagamento foi realizado.`; $('confirmation').hidden = false; cart = {}; saveCart(); renderCart(); $('checkout').hidden = true; e.target.reset(); }; saveCart(); sync();
+  </script>
+</body>
+
+</html>

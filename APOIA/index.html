@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>APOIA — Sua mesa vai com você</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <header class="top"><a class="logo" href="#inicio"><span class="mark">A</span> APOIA<span class="dot">.</span></a>
+        <nav><a href="#inicio">Produto</a><a href="#simulador">Experimente</a><a href="#beneficios">Diferenciais</a>
+        </nav><button class="cart-btn" id="cartOpen">Sacola <span id="cartCount">0</span></button>
+    </header>
+    <main id="inicio">
+        <section class="hero">
+            <div>
+                <div class="eyebrow"><i></i> PITCH DE VENDAS / PRODUTO CONCEITUAL</div>
+                <h1>Sua mesa de trabalho <em>vai com você.</em></h1>
+                <p>Estude, trabalhe e leia onde quiser. Uma miniestação dobrável, ajustável e portátil que transforma
+                    qualquer canto em seu espaço de trabalho.</p>
+                <div class="hero-actions"><a class="primary" href="#simulador">Experimentar em 3D <span>↗</span></a>
+                    <div class="price"><small>OFERTA DE LANÇAMENTO</small><strong>R$ 129,90</strong></div>
+                </div>
+                <div class="micro">DOBRÁVEL <b>•</b> LEVE <b>•</b> PORTÁTIL</div>
+            </div>
+            <aside class="hero-note"><span>01 / APRESENTAÇÃO</span><strong>Uma mesa.<br>Infinitos lugares.</strong>
+                <p>Da cama ao sofá, do estudo ao home office.</p><a href="#simulador">Conheça o funcionamento ↓</a>
+            </aside>
+        </section>
+        <section id="simulador" class="sim-section">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">01 / DEMONSTRAÇÃO AO VIVO</div>
+                    <h2>Experimente o APOIA.</h2>
+                </div><button class="outline" id="full">⛶ Tela cheia</button>
+            </div>
+            <div class="studio" id="studio">
+                <div class="viewer">
+                    <div class="viewer-top"><span class="live"><i></i> MODELO 3D INTERATIVO</span><button
+                            class="icon-btn" id="resetView" title="Restaurar câmera">↻ Vista inicial</button></div>
+                    <canvas id="model" tabindex="0"
+                        aria-label="Modelo tridimensional do APOIA. Arraste ou use as setas para girar."></canvas>
+                    <div class="viewer-bottom">
+                        <div><b id="modelStatus">MESA ABERTA</b><small id="specText">30 cm · 0°</small></div>
+                        <div class="view-actions"><button id="spin" class="icon-btn" aria-pressed="false">⟳ Girar
+                                360°</button><button id="zoomOut" class="icon-btn"
+                                aria-label="Diminuir zoom">−</button><button id="zoomIn" class="icon-btn"
+                                aria-label="Aumentar zoom">+</button></div>
+                    </div>
+                    <p class="viewer-hint">Arraste para girar • role para aproximar • setas do teclado para girar</p>
+                </div>
+                <aside class="controls">
+                    <div class="control-head"><span>CONFIGURE SEU APOIA</span><button class="text-btn"
+                            id="resetAll">Restaurar</button></div>
+                    <div class="control-group"><label>01. Estrutura</label>
+                        <div class="seg"><button id="openDesk" aria-pressed="true">Aberta</button><button id="closeDesk"
+                                aria-pressed="false">Dobrada</button></div>
+                    </div>
+                    <div class="control-group">
+                        <div class="range-title"><label for="height">02. Altura</label><output id="heightVal">30
+                                cm</output></div><input type="range" id="height" min="24" max="36" value="30" step="1">
+                        <div class="range-label"><span>24 cm</span><span>36 cm</span></div>
+                    </div>
+                    <div class="control-group">
+                        <div class="range-title"><label for="tilt">03. Inclinação</label><output
+                                id="tiltVal">0°</output></div><input type="range" id="tilt" min="0" max="45" value="0"
+                            step="1">
+                        <div class="range-label"><span>0°</span><span>45°</span></div>
+                    </div>
+                    <div class="control-group"><label>04. Acessórios de demonstração</label>
+                        <div class="accessories"><button data-access="laptop" aria-pressed="true">▱
+                                Notebook</button><button data-access="phone" aria-pressed="true">▯
+                                Celular</button><button data-access="tablet" aria-pressed="false">▭
+                                Tablet</button><button data-access="cup" aria-pressed="true">♨ Copo</button></div><small
+                            class="note">Acessórios ilustrativos, não inclusos. Celular e tablet compartilham o
+                            suporte.</small>
+                    </div>
+                    <div class="control-group finish"><label>05. Acabamento do protótipo</label>
+                        <div class="swatches"><button data-color="wood" class="swatch wood" aria-pressed="true"
+                                aria-label="Madeira natural" title="Madeira natural"></button><button data-color="dark"
+                                class="swatch dark" aria-pressed="false" aria-label="Grafite"
+                                title="Grafite"></button><button data-color="cream" class="swatch cream"
+                                aria-pressed="false" aria-label="Creme" title="Creme"></button><span
+                                id="finishName">Madeira natural</span></div>
+                    </div>
+                    <div class="buy-line">
+                        <div><small>PREÇO SUGERIDO</small><strong>R$ 129,90</strong></div><button class="primary"
+                            id="addCart">Adicionar à sacola</button>
+                    </div><small class="note">Simulação acadêmica · Nenhuma cobrança real.</small>
+                </aside>
+            </div>
+        </section>
+        <section id="beneficios" class="features">
+            <div class="eyebrow">02 / POR QUE APOIA?</div>
+            <h2>Pequenos detalhes. Grande diferença.</h2>
+            <div class="feature-grid">
+                <article><span>01</span>
+                    <h3>Altura e inclinação</h3>
+                    <p>Ajuste a posição da superfície conforme a atividade.</p><button data-demo="adjust">Demonstrar
+                        ↗</button>
+                </article>
+                <article><span>02</span>
+                    <h3>Tudo no seu lugar</h3>
+                    <p>Suporte para celular ou tablet, copo e acessórios.</p><button data-demo="access">Demonstrar
+                        ↗</button>
+                </article>
+                <article><span>03</span>
+                    <h3>Estabilidade</h3>
+                    <p>Pés com acabamento antiderrapante, pensados para apoiar a mesa.</p><button
+                        data-demo="feet">Demonstrar ↗</button>
+                </article>
+                <article><span>04</span>
+                    <h3>Leve e dobrável</h3>
+                    <p>Feche a estrutura e guarde ao lado da mochila.</p><button data-demo="fold">Demonstrar ↗</button>
+                </article>
+            </div>
+        </section>
+        <section class="closing">
+            <div>
+                <div class="eyebrow">OFERTA DE LANÇAMENTO</div>
+                <h2>Leve sua mesa com você.</h2>
+                <p>Quem quer garantir o seu APOIA?</p>
+            </div><button class="primary" id="buyBottom">Garantir meu APOIA · R$ 129,90</button>
+        </section>
+    </main>
+    <footer>APOIA<span class="dot">.</span> <span>Protótipo digital para atividade acadêmica. Dimensões, acabamentos e
+            recursos são propostas conceituais, sem validação física.</span></footer>
+    <dialog id="cart">
+        <div class="dialog-head">
+            <h2>Sua sacola</h2><button class="icon-btn" id="cartClose" aria-label="Fechar">✕</button>
+        </div>
+        <div id="cartItems"></div>
+        <div id="cartSummary"></div>
+        <div id="checkout" hidden>
+            <h3>Finalizar pedido demonstrativo</h3>
+            <form id="orderForm"><label>Nome para o pedido<input id="customer" required maxlength="80"
+                        placeholder="Ex.: Cliente demonstração"></label><button class="primary" type="submit">Confirmar
+                    pedido simulado</button></form>
+        </div>
+        <div id="confirmation" role="status" hidden></div>
+        <p class="note">Nenhum pagamento ou envio real será realizado. Nenhum dado é enviado a servidores.</p>
+    </dialog>
+    <div id="toast" role="status"></div>
+</body>
+
+</html>

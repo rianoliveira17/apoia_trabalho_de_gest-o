@@ -1,0 +1,41 @@
+APOIA — DEMONSTRAÇÃO INTERATIVA
+==============================
+
+COMO ABRIR NO WINDOWS
+1. Extraia o arquivo ZIP (clique direito > Extrair Tudo).
+2. Abra a pasta APOIA.
+3. Clique duas vezes em ABRIR_APOIA.bat ou em index.html.
+4. Use o Microsoft Edge, Google Chrome ou outro navegador moderno.
+
+Não precisa instalar Node.js, Python, servidor, extensões ou dependências.
+O projeto funciona offline: HTML, CSS e JavaScript com renderização 3D
+com WebGL quando disponível e renderização por software no Canvas 2D
+como alternativa (sem bibliotecas externas).
+
+COMO APRESENTAR (4 MINUTOS)
+0:00–0:40 — Mostre o problema: trabalhar no sofá ou na cama sem apoio.
+0:40–1:30 — Abra o site, clique em Experimentar em 3D e Tela cheia.
+1:30–2:30 — Gire o APOIA com o mouse, ajuste a altura e a inclinação,
+             mostre notebook, celular/tablet, copo e a mesa dobrada.
+2:30–3:20 — Explique praticidade, organização, conforto e pés antiderrapantes.
+3:20–4:00 — Mostre R$ 129,90, adicione à sacola e faça o convite de compra.
+             Saia da tela cheia (Esc) para abrir a sacola no cabeçalho.
+
+CONTROLES
+- Arrastar: gira o modelo. Rolagem: aproxima/afasta.
+- Teclado: setas para girar; + e - para zoom (clique no modelo primeiro).
+- Girar 360°: rotação contínua, com botão para pausar.
+- Mesa aberta/dobrada: animação da estrutura.
+- Altura: 24 a 36 cm; inclinação: 0 a 45 graus.
+- Acessórios: notebook, celular ou tablet, copo. Não inclusos na oferta.
+- Acabamento: madeira natural, grafite ou creme.
+- Restaurar: volta às configurações iniciais.
+- Sacola: alteração de quantidade, total e confirmação demonstrativa.
+
+IMPORTANTE
+O APOIA é um conceito acadêmico. O slide original informa que recursos,
+preço e oferta são propostas ilustrativas. As dimensões e acabamentos
+foram definidos para esta simulação, não medidos em produto físico.
+Não é um projeto de engenharia ou comprovação de estabilidade/carga.
+Não há venda real, pagamento, servidor ou envio de dados.
+A sacola usa armazenamento local quando permitido pelo navegador.
